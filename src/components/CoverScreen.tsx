@@ -176,8 +176,7 @@ export function CoverScreen({ onBeginOpen, onPrepare, onOpen }: CoverScreenProps
                 </svg>
               </motion.span>
               <span className="envelope-names">
-                <span className="font-script text-3xl text-[#fbeed0]">{wedding.groomShortName}</span>
-                <span className="mt-1 font-serif text-[10px] tracking-[0.3em] text-[#f0d48a] uppercase">
+                <span className="font-serif text-[10px] tracking-[0.3em] text-[#f0d48a] uppercase">
                   You are invited
                 </span>
               </span>
@@ -185,7 +184,9 @@ export function CoverScreen({ onBeginOpen, onPrepare, onOpen }: CoverScreenProps
                 {['wax-left', 'wax-right'].map((half) => (
                   <span key={half} className={`wax-half ${half}`}>
                     <svg viewBox="0 0 100 100">
-                      <path d="M31 36C33 28 41 31 50 31H68L33 69H52C61 69 68 73 70 64M41 50H60" />
+                      <text x="50" y="53" textAnchor="middle" dominantBaseline="middle">
+                        ZS
+                      </text>
                     </svg>
                   </span>
                 ))}

@@ -14,6 +14,7 @@ interface WeddingInvitationArtworkProps {
   venueName: string
   addressLines: string[]
   download?: boolean
+  showBride?: boolean
 }
 
 /** Stagger position of an element in the entrance animation. */
@@ -33,6 +34,7 @@ export function WeddingInvitationArtwork({
   venueName,
   addressLines,
   download = false,
+  showBride = true,
 }: WeddingInvitationArtworkProps) {
   const palette = invitationArtworkThemes[theme]
   const heading = title ?? palette.title
@@ -96,12 +98,16 @@ export function WeddingInvitationArtwork({
               <br />
               {groomRest.join(' ')}
             </p>
-            <p className="invite-amp">&amp;</p>
-            <p>
-              {brideFirst} of
-              <br />
-              {brideRest}
-            </p>
+            {showBride ? (
+              <>
+                <p className="invite-amp">&amp;</p>
+                <p>
+                  {brideFirst} of
+                  <br />
+                  {brideRest}
+                </p>
+              </>
+            ) : null}
           </div>
 
           <dl className="invite-details">

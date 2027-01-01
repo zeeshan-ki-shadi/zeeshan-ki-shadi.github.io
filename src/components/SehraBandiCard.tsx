@@ -11,6 +11,7 @@ export function SehraBandiCard() {
       <WeddingInvitationArtwork
         theme="barat"
         title="Sehra Bandi"
+        showBride={false}
         dayLabel={sehraBandi.dayLabel}
         dateLabel={sehraBandi.dateLabel}
         timeLines={[sehraBandi.startTime]}
