@@ -71,7 +71,7 @@ export function WeddingInvitationArtwork({
           <img
             src={palette.coupleSrc}
             alt="Illustrated bride and groom in ceremony attire"
-            loading={download ? 'eager' : 'lazy'}
+            loading="eager"
             decoding="async"
           />
         </figure>

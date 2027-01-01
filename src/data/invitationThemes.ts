@@ -24,8 +24,8 @@ export const invitationArtworkThemes: Record<ArtworkTheme, InvitationArtworkThem
     plaque: '#173a22',
     gold: '#b0893e',
     title: 'Mehndi',
-    coupleSrc: asset('illustrations/couple-mehndi-front.png'),
-    cornerFloralSrc: asset('illustrations/florals-mehndi-corner.png'),
+    coupleSrc: asset('illustrations/couple-mehndi-front.webp'),
+    cornerFloralSrc: asset('illustrations/florals-mehndi-corner.webp'),
   },
   barat: {
     paper: '#fdf1e9',
@@ -36,8 +36,8 @@ export const invitationArtworkThemes: Record<ArtworkTheme, InvitationArtworkThem
     plaque: '#4d0f18',
     gold: '#b0893e',
     title: 'Barat',
-    coupleSrc: asset('illustrations/couple-barat-front.png'),
-    cornerFloralSrc: asset('illustrations/florals-barat-corner.png'),
+    coupleSrc: asset('illustrations/couple-barat-front.webp'),
+    cornerFloralSrc: asset('illustrations/florals-barat-corner.webp'),
   },
   walima: {
     paper: '#fcf0e5',
@@ -48,7 +48,7 @@ export const invitationArtworkThemes: Record<ArtworkTheme, InvitationArtworkThem
     plaque: '#261c19',
     gold: '#b0893e',
     title: 'Walima',
-    coupleSrc: asset('illustrations/couple-walima-front.png'),
-    cornerFloralSrc: asset('illustrations/florals-walima-corner.png'),
+    coupleSrc: asset('illustrations/couple-walima-front.webp'),
+    cornerFloralSrc: asset('illustrations/florals-walima-corner.webp'),
   },
 }

@@ -31,7 +31,7 @@ export function WelcomeCard() {
         </p>
       </div>
       <CoupleScene
-        src={asset('illustrations/couple-cover.png')}
+        src={asset('illustrations/couple-cover.webp')}
         theme="cover"
         alt="Illustration of the groom and bride with faces hidden"
         tall

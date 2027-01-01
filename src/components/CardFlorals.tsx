@@ -3,8 +3,8 @@ import { asset } from '../lib/asset'
 export function CardFlorals() {
   return (
     <>
-      <img src={asset('illustrations/florals-walima-corner.png')} alt="" className="card-floral card-floral-tl" />
-      <img src={asset('illustrations/florals-walima-corner.png')} alt="" className="card-floral card-floral-br" />
+      <img src={asset('illustrations/florals-walima-corner.webp')} alt="" className="card-floral card-floral-tl" />
+      <img src={asset('illustrations/florals-walima-corner.webp')} alt="" className="card-floral card-floral-br" />
     </>
   )
 }
