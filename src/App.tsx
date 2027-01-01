@@ -14,6 +14,7 @@ import { SaveTheDate } from './components/SaveTheDate'
 import { SehraBandiCard } from './components/SehraBandiCard'
 import { PetalField } from './components/Ornaments'
 import { guestEvents, hasSehraBandi } from './data/guest'
+import { createMusic } from './lib/music'
 import { saveFile } from './lib/saveFile'
 import { wedding, type WeddingEvent } from './data/wedding'
 
@@ -59,13 +60,26 @@ export default function App() {
     }
   }, [])
 
-  const audio = useMemo(() => {
-    const element = new Audio(wedding.audioSrc)
-    element.loop = true
-    element.preload = 'auto'
-    element.volume = 0.5
-    return element
-  }, [])
+  const music = useMemo(() => createMusic(wedding.audioSrc), [])
+  const audio = music.element
+  const stopSoftStart = useRef<() => void>(() => {})
+
+  // Play quietly as soon as the link opens, or at the guest's first touch if the browser insists.
+  useEffect(() => {
+    const start = () => {
+      stop()
+      void music.playSoft().catch(() => {})
+    }
+    const stop = () => {
+      window.removeEventListener('pointerup', start)
+      window.removeEventListener('keydown', start)
+    }
+    stopSoftStart.current = stop
+    window.addEventListener('pointerup', start)
+    window.addEventListener('keydown', start)
+    void music.playSoft().then(stop, () => {})
+    return stop
+  }, [music])
 
   useEffect(() => {
     audioRef.current = audio
@@ -84,13 +98,14 @@ export default function App() {
     document.addEventListener('visibilitychange', handleVisibility)
     return () => {
       document.removeEventListener('visibilitychange', handleVisibility)
-      audio.pause()
+      music.stop()
     }
-  }, [audio])
+  }, [audio, music])
 
   async function handleBeginOpen() {
+    stopSoftStart.current()
     try {
-      await audio.play()
+      await music.swell()
       setMuted(false)
     } catch {
       setMuted(true)
