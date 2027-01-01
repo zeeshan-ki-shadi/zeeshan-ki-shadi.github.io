@@ -34,12 +34,12 @@ export interface SehraBandiEvent {
 export const wedding = {
   groomName: 'Muhammad Zeeshan Butt',
   groomShortName: 'Zeeshan',
-  brideName: 'Daughter of Ijaz Butt',
+  brideName: 'Daughter of M Ijaz Butt',
   familyLine: 'Son of Mr. & Mrs. Muhammad Ashiq Butt',
   city: 'Lahore',
   timezone: 'Asia/Karachi',
   invitationMessage:
-    'With the blessings of Allah, we request the honour of your presence as our families celebrate the wedding of Muhammad Zeeshan Butt and the Daughter of Ijaz Butt.',
+    'With the blessings of Allah, we request the honour of your presence as our families celebrate the wedding of Muhammad Zeeshan Butt and the Daughter of M Ijaz Butt.',
   closingMessage:
     'Your presence, prayers, and blessings will make these celebrations complete. We look forward to welcoming you with warmth and joy.',
   duaArabic: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',

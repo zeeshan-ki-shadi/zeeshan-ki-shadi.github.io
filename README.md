@@ -1,6 +1,6 @@
 # Wedding Invitation — Muhammad Zeeshan Butt
 
-A premium digital wedding invitation for Muhammad Zeeshan Butt and the Daughter of Ijaz Butt.
+A premium digital wedding invitation for Muhammad Zeeshan Butt and the Daughter of M Ijaz Butt.
 
 ## Celebrations
 
