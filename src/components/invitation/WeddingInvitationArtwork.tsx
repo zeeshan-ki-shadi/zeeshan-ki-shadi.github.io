@@ -80,12 +80,12 @@ export function WeddingInvitationArtwork({
             celebrate our
           </p>
 
-          <div className="invite-heading" data-anim style={step(2)}>
+          <div className="invite-heading" data-anim="write" style={step(2)}>
             <h2 className={`invite-title${heading.length > 8 ? ' invite-title-long' : ''}`}>{heading}</h2>
             <HeartDivider />
           </div>
 
-          <div className="invite-names" data-anim style={step(3)}>
+          <div className="invite-names" data-anim="write" style={step(3)}>
             <p>
               {groomFirst}
               <br />
@@ -100,7 +100,7 @@ export function WeddingInvitationArtwork({
           </div>
 
           <dl className="invite-details">
-            <div className="invite-detail" data-anim style={step(4)}>
+            <div className="invite-detail" data-anim="slide" style={step(4)}>
               <DetailIcon name="date" />
               <div>
                 <dt>Date</dt>
@@ -108,7 +108,7 @@ export function WeddingInvitationArtwork({
                 <dd>{dayLabel}</dd>
               </div>
             </div>
-            <div className="invite-detail" data-anim style={step(5)}>
+            <div className="invite-detail" data-anim="slide" style={step(5)}>
               <DetailIcon name="venue" />
               <div>
                 <dt>Venue</dt>
@@ -116,7 +116,7 @@ export function WeddingInvitationArtwork({
                 <dd>{addressLines.join(', ')}</dd>
               </div>
             </div>
-            <div className="invite-detail" data-anim style={step(6)}>
+            <div className="invite-detail" data-anim="slide" style={step(6)}>
               <DetailIcon name="time" />
               <div>
                 <dt>Time</dt>
@@ -130,7 +130,7 @@ export function WeddingInvitationArtwork({
           </dl>
         </div>
 
-        <div className="invite-plaque" data-anim style={step(7)}>
+        <div className="invite-plaque" data-anim="pop" style={step(7)}>
           <p>
             We look forward to celebrating this special evening with you and making beautiful memories together.
           </p>

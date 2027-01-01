@@ -3,11 +3,13 @@ export function GoldFrame() {
   return (
     <svg className="invite-frame" viewBox="0 0 1024 1536" fill="none" aria-hidden="true">
       <path
+        pathLength={1}
         d="M62 26H962C962 46 978 62 998 62V1474C978 1474 962 1490 962 1510H62C62 1490 46 1474 26 1474V62C46 62 62 46 62 26Z"
         stroke="currentColor"
         strokeWidth="3"
       />
       <path
+        pathLength={1}
         d="M72 40H952C956 58 966 68 984 72V1464C966 1468 956 1478 952 1496H72C68 1478 58 1468 40 1464V72C58 68 68 58 72 40Z"
         stroke="currentColor"
         strokeWidth="1.2"

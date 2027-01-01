@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { dateRangeLabel } from '../data/guest'
 import { wedding } from '../data/wedding'
 import { PetalField } from './Ornaments'
+import { Backdrop } from './Backdrop'
 import { CardFlorals } from './CardFlorals'
 
 interface CoverScreenProps {
@@ -57,10 +58,11 @@ export function CoverScreen({ onBeginOpen, onOpen }: CoverScreenProps) {
       aria-label="Wedding invitation envelope"
     >
       <div
-        className="fixed inset-0 bg-cover bg-center"
+        className="cover-photo fixed inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${asset('illustrations/theme-cover-bg.jpg')})` }}
       />
-      <div className="fixed inset-0 bg-[#2c1014]/38" />
+      <div className="fixed inset-0 bg-[#2c1014]/45" />
+      <Backdrop seeThrough />
       <PetalField overlay />
 
       <div className="cover-stage">

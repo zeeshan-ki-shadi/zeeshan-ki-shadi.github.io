@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
+import { Backdrop } from './components/Backdrop'
 import { ClosingNote } from './components/ClosingNote'
 import { Countdown } from './components/Countdown'
 import { CoverScreen } from './components/CoverScreen'
@@ -146,6 +147,8 @@ export default function App() {
       <AnimatePresence>
         {!opened ? <CoverScreen onBeginOpen={handleBeginOpen} onOpen={handleOpen} /> : null}
       </AnimatePresence>
+
+      {opened ? <Backdrop /> : null}
 
       {opened ? (
         <main className="invitation-shell invitation-enter">

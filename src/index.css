@@ -882,3 +882,378 @@ body.invitation-locked {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Living backdrop ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop-sky,
+.backdrop-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.backdrop-sky {
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.backdrop-sky.is-active {
+  opacity: 1;
+}
+
+.backdrop-sky-royal {
+  background:
+    radial-gradient(90% 55% at 50% 0%, #8a2a46 0%, transparent 70%),
+    radial-gradient(80% 50% at 50% 100%, #7a3a1c 0%, transparent 70%),
+    linear-gradient(#2a0a1c, #3d0f22 55%, #23081a);
+}
+
+.backdrop-sky-mehndi {
+  background:
+    radial-gradient(90% 55% at 50% 0%, #2f7a45 0%, transparent 70%),
+    radial-gradient(80% 50% at 50% 100%, #a86a10 0%, transparent 70%),
+    linear-gradient(#0a2617, #11402a 55%, #081f13);
+}
+
+.backdrop-sky-barat {
+  background:
+    radial-gradient(90% 55% at 50% 0%, #b01f35 0%, transparent 70%),
+    radial-gradient(80% 50% at 50% 100%, #8a4a12 0%, transparent 70%),
+    linear-gradient(#30050d, #5a0d1b 55%, #23040a);
+}
+
+.backdrop-sky-walima {
+  background:
+    radial-gradient(90% 55% at 50% 0%, #8f7190 0%, transparent 70%),
+    radial-gradient(80% 50% at 50% 100%, #a87c46 0%, transparent 70%),
+    linear-gradient(#1d1830, #3b2c48 55%, #171226);
+}
+
+.backdrop-mandala {
+  position: absolute;
+  width: min(130vmax, 900px);
+  aspect-ratio: 1;
+  stroke: #f0d48a;
+  stroke-width: 0.35;
+  opacity: 0.2;
+  animation: backdrop-turn 140s linear infinite;
+}
+
+.backdrop-mandala-top {
+  top: -30vh;
+  left: calc(50% - min(65vmax, 450px));
+}
+
+.backdrop-mandala-middle {
+  top: 70vh;
+  left: -40vmax;
+  animation-direction: reverse;
+}
+
+.backdrop-mandala-bottom {
+  top: 120vh;
+  right: -40vmax;
+}
+
+.backdrop-sparkle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: #ffe9ac;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: backdrop-sparkle ease-in-out infinite;
+}
+
+.backdrop-lantern {
+  position: absolute;
+  top: 100%;
+  width: var(--size);
+  height: calc(var(--size) * 1.3);
+  border-radius: 45% 45% 30% 30%;
+  background: radial-gradient(circle at 50% 80%, #fff3c4, #ffb347 55%, #d9622b);
+  box-shadow: 0 0 calc(var(--size) * 1.2) calc(var(--size) * 0.35) rgba(255, 170, 60, 0.35);
+  animation-name: backdrop-rise, backdrop-sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: normal, alternate;
+}
+
+.backdrop-garland {
+  position: absolute;
+  top: -6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 0;
+  transform-origin: top center;
+  animation: backdrop-swing 5.5s ease-in-out infinite alternate;
+}
+
+.backdrop-bloom {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin-top: 5px;
+  border-radius: 50%;
+}
+
+.backdrop-bloom::before {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 7px;
+  margin: -6px auto 0;
+  background: #b58b3e;
+}
+
+.backdrop-bloom-0 {
+  background: radial-gradient(circle, #ffd45a 25%, #f08a12 70%, #b45708);
+}
+
+.backdrop-bloom-1 {
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #fff 30%, #f5ead0 75%);
+}
+
+.backdrop-bloom-2 {
+  background: radial-gradient(circle, #f0637a 20%, #b4233a 65%, #70101f);
+}
+
+.backdrop-tassel {
+  width: 11px;
+  height: 22px;
+  margin-top: 4px;
+  background: linear-gradient(#f0d48a, #a7843d);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+@keyframes backdrop-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes backdrop-sparkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    scale: 0.4;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes backdrop-rise {
+  from {
+    transform: translate3d(0, 10vh, 0);
+  }
+  to {
+    transform: translate3d(0, -125vh, 0);
+  }
+}
+
+@keyframes backdrop-sway {
+  from {
+    translate: -14px 0;
+    rotate: -6deg;
+  }
+  to {
+    translate: 14px 0;
+    rotate: 6deg;
+  }
+}
+
+@keyframes backdrop-swing {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+
+/* The page floats over the backdrop. */
+.invitation-shell {
+  background: transparent;
+  box-shadow: none;
+}
+
+.invitation-shell section[id] {
+  padding-block: 1.6rem;
+}
+
+.invitation-shell #welcome {
+  padding-top: 4.5rem;
+}
+
+.invite-actions > button:first-child {
+  color: #f6dc97;
+}
+
+.invite-actions > p {
+  color: #f8ecd8;
+}
+
+.invite-actions > a {
+  border: 1px solid #e3c27a;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.cover-photo {
+  animation: cover-breathe 16s ease-in-out infinite alternate;
+}
+
+@keyframes cover-breathe {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.12;
+  }
+}
+
+/* ---------- Card entrance ---------- */
+.invite-artwork-animate {
+  opacity: 0;
+}
+
+.invite-artwork-animate.is-visible {
+  animation: card-arrive 1.3s var(--ease-soft) both;
+}
+
+/* One sweep of light across the finished card. */
+.invite-artwork-animate.is-visible::after {
+  content: '';
+  position: absolute;
+  z-index: 10;
+  inset: -20% auto -20% 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  pointer-events: none;
+  animation: card-shine 1.5s ease-in-out 1.7s both;
+}
+
+.invite-artwork-animate .invite-frame path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.invite-artwork-animate.is-visible .invite-frame path {
+  animation: frame-draw 2.2s ease-in-out 0.25s forwards;
+}
+
+.invite-artwork-animate.is-visible .invite-chandelier {
+  transform-origin: 50% 0;
+  animation: chandelier-drop 2.4s var(--ease-soft) both;
+}
+
+.invite-artwork-animate.is-visible [data-anim='write'] {
+  animation: invite-write 1.5s cubic-bezier(0.45, 0, 0.25, 1) both;
+  animation-delay: calc(var(--step) * 220ms);
+}
+
+.invite-artwork-animate.is-visible [data-anim='slide'] {
+  animation-name: invite-slide;
+}
+
+.invite-artwork-animate.is-visible [data-anim='pop'] {
+  animation: invite-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--step) * 170ms);
+}
+
+.invite-artwork-animate.is-visible [data-anim='couple'] {
+  animation-duration: 2s;
+}
+
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(60px) rotateX(22deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-shine {
+  from {
+    translate: -130% 0;
+    rotate: 8deg;
+  }
+  to {
+    translate: 340% 0;
+    rotate: 8deg;
+  }
+}
+
+@keyframes frame-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chandelier-drop {
+  0% {
+    opacity: 0;
+    translate: 0 -9cqw;
+  }
+  45% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 2.4deg;
+  }
+  65% {
+    rotate: -1.5deg;
+  }
+  82% {
+    rotate: 0.7deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes invite-write {
+  from {
+    opacity: 0;
+    clip-path: inset(-20% 105% -20% -10%);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
+
+@keyframes invite-slide {
+  from {
+    opacity: 0;
+    translate: -8cqw 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes invite-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
