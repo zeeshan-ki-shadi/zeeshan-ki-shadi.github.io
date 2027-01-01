@@ -1349,3 +1349,47 @@ body.invitation-locked {
     scale: 1;
   }
 }
+
+/* Nothing needs to move while the page is still hidden behind the envelope. */
+.invitation-shell.invisible *,
+.invitation-shell.invisible *::before,
+.invitation-shell.invisible *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Lighter effects on phones ----------
+   Endless repainting and large moving layers are what make a phone run hot. */
+@media (pointer: coarse) {
+  .backdrop-mandala,
+  .backdrop-garland,
+  .envelope-rays,
+  .envelope-pocket::after,
+  .cover-title,
+  .cover-hint,
+  .wax-seal::before,
+  .invite-bulb,
+  .invite-artwork-animate.is-visible .invite-bulb {
+    animation: none;
+  }
+
+  .invite-artwork-animate.is-visible .invite-floral img {
+    animation: invite-bloom 1.5s var(--ease-soft) both;
+  }
+
+  .card-copy-hero .invite-bulb {
+    animation: none;
+  }
+
+  .backdrop-lantern {
+    box-shadow: none;
+  }
+
+  .invite-couple img,
+  .couple-scene img {
+    filter: none;
+  }
+
+  .petal {
+    will-change: auto;
+  }
+}

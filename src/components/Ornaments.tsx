@@ -1,3 +1,5 @@
+import { isPhone } from '../lib/device'
+
 interface OrnamentProps {
   className?: string
 }
@@ -65,7 +67,7 @@ export function MonogramSeal({ className = '' }: OrnamentProps) {
 export function PetalField({ overlay = false }: { overlay?: boolean }) {
   return (
     <div className={`petal-rain${overlay ? ' petal-rain-overlay' : ''}`} aria-hidden="true">
-      {petals.map((petal) => (
+      {petals.slice(0, isPhone ? 5 : petals.length).map((petal) => (
         <span
           key={`${petal.left}-${petal.delay}`}
           className="petal"
@@ -77,7 +79,7 @@ export function PetalField({ overlay = false }: { overlay?: boolean }) {
           }}
         />
       ))}
-      {petals.slice(0, 6).map((petal) => (
+      {petals.slice(0, isPhone ? 0 : 6).map((petal) => (
         <svg
           key={`flower-${petal.left}`}
           className="falling-flower"

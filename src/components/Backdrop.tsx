@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { isPhone } from '../lib/device'
 
 type Scene = 'royal' | 'mehndi' | 'barat' | 'walima'
 
@@ -52,7 +52,7 @@ function spread(index: number, salt: number): number {
   return (index * salt * 0.61803) % 1
 }
 
-const sparkles = Array.from({ length: 26 }, (_, i) => ({
+const sparkles = Array.from({ length: isPhone ? 7 : 26 }, (_, i) => ({
   left: `${spread(i + 1, 1) * 100}%`,
   top: `${spread(i + 1, 7) * 100}%`,
   '--size': `${3 + spread(i + 1, 3) * 7}px`,
@@ -60,8 +60,8 @@ const sparkles = Array.from({ length: 26 }, (_, i) => ({
   animationDuration: `${2.4 + spread(i + 1, 11) * 2.6}s`,
 }))
 
-const lanterns = Array.from({ length: 8 }, (_, i) => ({
-  left: `${(i * 12.5 + spread(i + 1, 13) * 9) % 96}%`,
+const lanterns = Array.from({ length: isPhone ? 3 : 8 }, (_, i) => ({
+  left: `${(i * (isPhone ? 33 : 12.5) + spread(i + 1, 13) * 9) % 96}%`,
   '--size': `${14 + spread(i + 1, 17) * 20}px`,
   animationDelay: `${-spread(i + 1, 19) * 26}s, ${-i * 0.7}s`,
   animationDuration: `${18 + spread(i + 1, 23) * 14}s, ${3.5 + spread(i + 1, 29) * 2}s`,
@@ -103,9 +103,6 @@ function Mandala({ className }: { className: string }) {
  */
 export function Backdrop({ follow = true }: { follow?: boolean }) {
   const scene = useScene(follow)
-  const reduceMotion = useReducedMotion()
-  const { scrollY } = useScroll()
-  const drift = useTransform(scrollY, [0, 6000], [0, reduceMotion ? 0 : -260])
 
   return (
     <div className="backdrop" aria-hidden="true">
@@ -113,11 +110,15 @@ export function Backdrop({ follow = true }: { follow?: boolean }) {
         <div key={name} className={`backdrop-sky backdrop-sky-${name}${name === scene ? ' is-active' : ''}`} />
       ))}
 
-      <motion.div className="backdrop-layer" style={{ y: drift }}>
+      <div className="backdrop-layer">
         <Mandala className="backdrop-mandala-top" />
-        <Mandala className="backdrop-mandala-middle" />
-        <Mandala className="backdrop-mandala-bottom" />
-      </motion.div>
+        {isPhone ? null : (
+          <>
+            <Mandala className="backdrop-mandala-middle" />
+            <Mandala className="backdrop-mandala-bottom" />
+          </>
+        )}
+      </div>
 
       {sparkles.map((style, i) => (
         <span key={i} className="backdrop-sparkle" style={style as CSSProperties} />

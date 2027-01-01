@@ -4,11 +4,10 @@ import { WeddingInvitationArtwork } from './invitation/WeddingInvitationArtwork'
 
 interface DownloadCardProps {
   event: WeddingEvent
-  qrDataUrl: string | null
 }
 
 export const DownloadCard = forwardRef<HTMLDivElement, DownloadCardProps>(
-  function DownloadCard({ event, qrDataUrl: _qrDataUrl }, ref) {
+  function DownloadCard({ event }, ref) {
     const timeLines =
       event.id === 'barat'
         ? [`Sehra Bandi  ${sehraBandi.startTime}`, `Barat  ${event.startTime} – ${event.endTime}`]

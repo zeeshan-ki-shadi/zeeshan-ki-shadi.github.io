@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
+import { flushSync } from 'react-dom'
 import { Backdrop } from './components/Backdrop'
 import { ClosingNote } from './components/ClosingNote'
 import { Countdown } from './components/Countdown'
@@ -24,41 +25,13 @@ export default function App() {
   const [muted, setMuted] = useState(false)
   const [downloadingId, setDownloadingId] = useState<WeddingEvent['id'] | null>(null)
   const [preview, setPreview] = useState<{ image: string; fileName: string } | null>(null)
-  const [qrCodes, setQrCodes] = useState<Partial<Record<WeddingEvent['id'], string>>>({})
   const audioRef = useRef<HTMLAudioElement | null>(null)
-  const downloadRefs = useRef<Partial<Record<WeddingEvent['id'], HTMLDivElement | null>>>({})
+  const downloadRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     document.body.classList.toggle('invitation-locked', !opened)
     return () => document.body.classList.remove('invitation-locked')
   }, [opened])
-
-  useEffect(() => {
-    let cancelled = false
-
-    async function buildQrCodes() {
-      const { default: QRCode } = await import('qrcode')
-      const entries = await Promise.all(
-        guestEvents.map(async (event) => {
-          const dataUrl = await QRCode.toDataURL(event.mapsUrl, {
-            margin: 1,
-            width: 296,
-            color: { dark: '#3A2A24', light: '#FFFFFF' },
-          })
-          return [event.id, dataUrl] as const
-        }),
-      )
-
-      if (!cancelled) {
-        setQrCodes(Object.fromEntries(entries))
-      }
-    }
-
-    void buildQrCodes()
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   const music = useMemo(() => createMusic(wedding.audioSrc), [])
   const audio = music.element
@@ -137,12 +110,13 @@ export default function App() {
   }
 
   async function handleDownload(event: WeddingEvent) {
-    const node = downloadRefs.current[event.id]
+    // Put the full-size card on the page now, so it can be drawn.
+    flushSync(() => setDownloadingId(event.id))
+    const node = downloadRef.current
     if (!node) {
       return
     }
 
-    setDownloadingId(event.id)
     try {
       const { renderInvitation } = await import('./lib/downloadInvitation')
       const image = await renderInvitation(node)
@@ -191,16 +165,11 @@ export default function App() {
       {preview ? <SavePreview {...preview} onClose={() => setPreview(null)} /> : null}
 
       <div className="download-stage" aria-hidden="true" inert>
-        {guestEvents.map((event) => (
-          <DownloadCard
-            key={event.id}
-            event={event}
-            qrDataUrl={qrCodes[event.id] ?? null}
-            ref={(node) => {
-              downloadRefs.current[event.id] = node
-            }}
-          />
-        ))}
+        {guestEvents
+          .filter((event) => event.id === downloadingId)
+          .map((event) => (
+            <DownloadCard key={event.id} event={event} ref={downloadRef} />
+          ))}
       </div>
     </>
   )

@@ -10,7 +10,7 @@ export function MusicToggle({ muted, onToggle }: MusicToggleProps) {
       onClick={onToggle}
       aria-pressed={!muted}
       aria-label={muted ? 'Unmute wedding music' : 'Mute wedding music'}
-      className="fixed right-4 top-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-champagne/60 bg-[#f8f1e4]/95 text-maroon shadow-lg backdrop-blur transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne md:right-[max(1rem,calc(50%-16.5rem))]"
+      className="fixed right-4 top-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-champagne/60 bg-[#f8f1e4]/95 text-maroon shadow-lg transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne md:right-[max(1rem,calc(50%-16.5rem))]"
     >
       {muted ? (
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">

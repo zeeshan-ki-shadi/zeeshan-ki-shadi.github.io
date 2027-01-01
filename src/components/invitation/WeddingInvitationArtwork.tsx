@@ -63,12 +63,17 @@ export function WeddingInvitationArtwork({
 
         {(['tl', 'tr', 'bl', 'br'] as const).map((corner) => (
           <div key={corner} className={`invite-floral invite-floral-${corner}`}>
-            <img src={palette.cornerFloralSrc} alt="" />
+            <img src={palette.cornerFloralSrc} alt="" loading={download ? 'eager' : 'lazy'} decoding="async" />
           </div>
         ))}
 
         <figure className="invite-couple" data-anim="couple" style={step(3)}>
-          <img src={palette.coupleSrc} alt="Illustrated bride and groom in ceremony attire" />
+          <img
+            src={palette.coupleSrc}
+            alt="Illustrated bride and groom in ceremony attire"
+            loading={download ? 'eager' : 'lazy'}
+            decoding="async"
+          />
         </figure>
 
         <div className="invite-column">
