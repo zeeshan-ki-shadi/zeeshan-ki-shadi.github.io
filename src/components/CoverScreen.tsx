@@ -185,7 +185,7 @@ export function CoverScreen({ onBeginOpen, onPrepare, onOpen }: CoverScreenProps
                   <span key={half} className={`wax-half ${half}`}>
                     <svg viewBox="0 0 100 100">
                       <text x="50" y="53" textAnchor="middle" dominantBaseline="middle">
-                        ZS
+                        SZ
                       </text>
                     </svg>
                   </span>

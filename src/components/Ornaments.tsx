@@ -58,7 +58,7 @@ export function MonogramSeal({ className = '' }: OrnamentProps) {
         fontFamily="Great Vibes, cursive"
         fontSize="42"
       >
-        Z
+        SZ
       </text>
     </svg>
   )
