@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { formatAddress, type WeddingEvent } from '../data/wedding'
-import { downloadCalendar } from '../lib/calendar'
 import { CopyAddress } from './CopyAddress'
 import { Reveal } from './Reveal'
 import { WeddingInvitationArtwork } from './invitation/WeddingInvitationArtwork'
@@ -38,23 +37,14 @@ export function EventCard({ event, downloading, onDownload }: EventCardProps) {
         >
           Get Directions
         </motion.a>
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            onClick={() => downloadCalendar(event)}
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-champagne/60 bg-[#fffdf8] px-3 font-sans text-xs font-semibold tracking-[0.12em] text-ink uppercase"
-          >
-            Add to Calendar
-          </button>
-          <button
-            type="button"
-            onClick={() => onDownload(event)}
-            disabled={downloading}
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-champagne/60 bg-[#fffdf8] px-3 font-sans text-xs font-semibold tracking-[0.12em] text-ink uppercase disabled:opacity-60"
-          >
-            {downloading ? 'Preparing…' : 'Download Invitation'}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => onDownload(event)}
+          disabled={downloading}
+          className="inline-flex min-h-12 items-center justify-center rounded-full border border-champagne/60 bg-[#fffdf8] px-3 font-sans text-xs font-semibold tracking-[0.12em] text-ink uppercase disabled:opacity-60"
+        >
+          {downloading ? 'Preparing…' : 'Download Invitation'}
+        </button>
       </div>
     </Reveal>
   )

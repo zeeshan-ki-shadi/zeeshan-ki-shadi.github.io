@@ -15,8 +15,6 @@ export interface WeddingEvent {
   addressLines: string[]
   mapsUrl: string
   downloadFileName: string
-  calendarStart: string
-  calendarEnd: string
 }
 
 export interface SehraBandiEvent {
@@ -64,9 +62,7 @@ export const events: WeddingEvent[] = [
     venueName: 'Naulakha Marriage Hall and Garden',
     addressLines: ['H8QR+GVW, Makhan Pura Chah Miran', 'Lahore, Pakistan'],
     mapsUrl: 'https://maps.app.goo.gl/qmeXsaQ6mbnEx4Uh8',
-    downloadFileName: 'Zeeshan-Mehndi-Invitation.png',
-    calendarStart: '20270122T180000',
-    calendarEnd: '20270122T220000',
+    downloadFileName: 'Zeeshan-Mehndi-Invitation.jpg',
   },
   {
     id: 'barat',
@@ -84,9 +80,7 @@ export const events: WeddingEvent[] = [
       'Larex Colony Garhi Shahu, Lahore, 54000, Pakistan',
     ],
     mapsUrl: 'https://maps.app.goo.gl/r9De8RSYXscftM3B9',
-    downloadFileName: 'Zeeshan-Barat-Invitation.png',
-    calendarStart: '20270123T180000',
-    calendarEnd: '20270123T220000',
+    downloadFileName: 'Zeeshan-Barat-Invitation.jpg',
   },
   {
     id: 'walima',
@@ -101,9 +95,7 @@ export const events: WeddingEvent[] = [
     venueName: 'Saleem Palace',
     addressLines: ['HC72+G3H, Tajpura, Phatak', 'Lahore, Pakistan'],
     mapsUrl: 'https://maps.app.goo.gl/S3RFNX8yQXEgL4Qz9',
-    downloadFileName: 'Zeeshan-Walima-Invitation.png',
-    calendarStart: '20270124T180000',
-    calendarEnd: '20270124T220000',
+    downloadFileName: 'Zeeshan-Walima-Invitation.jpg',
   },
 ]
 

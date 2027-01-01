@@ -8,16 +8,19 @@ import { EventCard } from './components/EventCard'
 import { InvitationIntro } from './components/InvitationIntro'
 import { MusicToggle } from './components/MusicToggle'
 import { Programme } from './components/Programme'
+import { SavePreview } from './components/SavePreview'
 import { SaveTheDate } from './components/SaveTheDate'
 import { SehraBandiCard } from './components/SehraBandiCard'
 import { PetalField } from './components/Ornaments'
 import { guestEvents, hasSehraBandi } from './data/guest'
+import { saveFile } from './lib/saveFile'
 import { wedding, type WeddingEvent } from './data/wedding'
 
 export default function App() {
   const [opened, setOpened] = useState(false)
   const [muted, setMuted] = useState(false)
   const [downloadingId, setDownloadingId] = useState<WeddingEvent['id'] | null>(null)
+  const [preview, setPreview] = useState<{ image: string; fileName: string } | null>(null)
   const [qrCodes, setQrCodes] = useState<Partial<Record<WeddingEvent['id'], string>>>({})
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const downloadRefs = useRef<Partial<Record<WeddingEvent['id'], HTMLDivElement | null>>>({})
@@ -124,8 +127,15 @@ export default function App() {
 
     setDownloadingId(event.id)
     try {
-      const { downloadInvitationPng } = await import('./lib/downloadInvitation')
-      await downloadInvitationPng(node, event.downloadFileName)
+      const { renderInvitation } = await import('./lib/downloadInvitation')
+      const image = await renderInvitation(node)
+      if (window.matchMedia('(pointer: coarse)').matches) {
+        setPreview({ image, fileName: event.downloadFileName })
+      } else {
+        await saveFile(image, event.downloadFileName)
+      }
+    } catch {
+      window.alert('Sorry, the card could not be prepared. Please try again.')
     } finally {
       setDownloadingId(null)
     }
@@ -156,6 +166,8 @@ export default function App() {
           <MusicToggle muted={muted} onToggle={handleToggleMusic} />
         </main>
       ) : null}
+
+      {preview ? <SavePreview {...preview} onClose={() => setPreview(null)} /> : null}
 
       <div className="download-stage" aria-hidden="true" inert>
         {guestEvents.map((event) => (
