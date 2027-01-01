@@ -100,29 +100,24 @@ function Mandala({ className }: { className: string }) {
 /**
  * Illustrated, moving wedding night behind the page: glowing sky, turning
  * mandalas, swaying flower strings, rising lanterns and twinkling lights.
- * With `see through` the sky is left off so the picture behind shows.
  */
-export function Backdrop({ seeThrough = false }: { seeThrough?: boolean }) {
-  const scene = useScene(!seeThrough)
+export function Backdrop({ follow = true }: { follow?: boolean }) {
+  const scene = useScene(follow)
   const reduceMotion = useReducedMotion()
   const { scrollY } = useScroll()
   const drift = useTransform(scrollY, [0, 6000], [0, reduceMotion ? 0 : -260])
 
   return (
     <div className="backdrop" aria-hidden="true">
-      {seeThrough
-        ? null
-        : scenes.map((name) => (
-            <div key={name} className={`backdrop-sky backdrop-sky-${name}${name === scene ? ' is-active' : ''}`} />
-          ))}
+      {scenes.map((name) => (
+        <div key={name} className={`backdrop-sky backdrop-sky-${name}${name === scene ? ' is-active' : ''}`} />
+      ))}
 
-      {seeThrough ? null : (
-        <motion.div className="backdrop-layer" style={{ y: drift }}>
-          <Mandala className="backdrop-mandala-top" />
-          <Mandala className="backdrop-mandala-middle" />
-          <Mandala className="backdrop-mandala-bottom" />
-        </motion.div>
-      )}
+      <motion.div className="backdrop-layer" style={{ y: drift }}>
+        <Mandala className="backdrop-mandala-top" />
+        <Mandala className="backdrop-mandala-middle" />
+        <Mandala className="backdrop-mandala-bottom" />
+      </motion.div>
 
       {sparkles.map((style, i) => (
         <span key={i} className="backdrop-sparkle" style={style as CSSProperties} />

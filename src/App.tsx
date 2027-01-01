@@ -19,6 +19,7 @@ import { wedding, type WeddingEvent } from './data/wedding'
 
 export default function App() {
   const [opened, setOpened] = useState(false)
+  const [prepared, setPrepared] = useState(false)
   const [muted, setMuted] = useState(false)
   const [downloadingId, setDownloadingId] = useState<WeddingEvent['id'] | null>(null)
   const [preview, setPreview] = useState<{ image: string; fileName: string } | null>(null)
@@ -145,16 +146,19 @@ export default function App() {
   return (
     <>
       <AnimatePresence>
-        {!opened ? <CoverScreen onBeginOpen={handleBeginOpen} onOpen={handleOpen} /> : null}
+        {!opened ? <CoverScreen
+            onBeginOpen={handleBeginOpen}
+            onPrepare={() => setPrepared(true)}
+            onOpen={handleOpen}
+          /> : null}
       </AnimatePresence>
 
-      {opened ? <Backdrop /> : null}
+      {prepared || opened ? <Backdrop /> : null}
 
-      {opened ? (
-        <main className="invitation-shell invitation-enter">
+      <main className={`invitation-shell${prepared || opened ? '' : ' invisible'}`} inert={!opened}>
           <PetalField />
           <div className="relative z-10">
-            <InvitationIntro />
+            <InvitationIntro waiting={!opened} />
             <SaveTheDate />
             <Countdown />
             {guestEvents.map((event) => (
@@ -167,8 +171,7 @@ export default function App() {
             <ClosingNote />
           </div>
           <MusicToggle muted={muted} onToggle={handleToggleMusic} />
-        </main>
-      ) : null}
+      </main>
 
       {preview ? <SavePreview {...preview} onClose={() => setPreview(null)} /> : null}
 

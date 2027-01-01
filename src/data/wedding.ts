@@ -45,7 +45,7 @@ export const wedding = {
   duaArabic: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
   duaTranslation: 'May Allah bless you both, shower His blessings upon you, and unite you in goodness.',
   bismillah: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ',
-  audioSrc: asset('audio/wedding-ambience.wav'),
+  audioSrc: asset('audio/tumhi-dekho-naa.mp3'),
 } as const
 
 export const events: WeddingEvent[] = [
